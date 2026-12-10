@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تجارب ومضة</title>
+<meta name="claude:search" content="دليل تجارب منصة ومضة لتعليم الإلكترونيات: تسع تجارب أساسية لكل منها خطوات التشغيل والكود وتحدٍ وسؤال. صفحة عربية بألوان خضراء وكحلية يفتحها الطالب من رمز QR على بطاقة التجربة. يشبه كتيّب تجارب أو دليل مختبر.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly lab booklet for students. IDEA: the experiment card in the Wamda box.
+   PICTURE: the numbered experiment selector as chips. COLOUR: navy band, green lead, yellow spark.
+   TYPE: Cairo. LAYOUT: one reading column, card per experiment. */
+:root{color-scheme:light dark;--bg:light-dark(#F4F8F5,#0E1430);--card:light-dark(#fff,#16205A);--ink:light-dark(#16205A,#EEF1FF);--mute:light-dark(#55608a,#b9c1e6);--line:light-dark(#DCEBE0,#2a3570);--g:#2E9E4F;--n:#16205A;--y:#F9B800}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Cairo,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<style>
+.hero{background:var(--n);color:#fff;padding:28px max(5vw,16px) 22px;text-align:center;position:relative;overflow:hidden}
+.hero img{width:min(260px,70%)}
+.hero p{margin:6px 0 0;color:#cfd6f5;font-size:15px}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--g) 0 70%,var(--y) 70%)}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:760px;margin:18px auto 0;padding:0 16px}
+nav a{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;min-height:44px}
+nav b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:14px}
+.how{max-width:760px;margin:18px auto 0;padding:0 16px}
+.how details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px}
+.how summary{font-weight:800;cursor:pointer;min-height:32px}
+.how table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.how td{border-top:1px solid var(--line);padding:6px 4px} .how td:last-child{text-align:left;font-weight:700}
+</style>
+<header class="hero" id="top"><img src="data:image/png;base64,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" alt="ومضة: من الفكرة إلى الابتكار"><div class="mas"><svg viewBox="0 0 120 150" width="96px" style="height:auto">
+<path d="M60 4v10M24 16l7 7M96 16l-7 7M8 50h10M102 50h10" stroke="#F9B800" stroke-width="5" stroke-linecap="round"/>
+<path d="M24 74 Q8 64 10 50" fill="none" stroke="#E8ECFF" stroke-width="5" stroke-linecap="round"/><circle cx="10" cy="48" r="5" fill="#E8ECFF"/><path d="M96 74 Q110 82 108 94" fill="none" stroke="#E8ECFF" stroke-width="5" stroke-linecap="round"/>
+<path d="M28 100V56C28 22 92 22 92 56v44z" fill="#2E9E4F"/>
+<path d="M38 50c0-10 6-16 14-18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>
+<ellipse cx="47" cy="62" rx="6" ry="7.5" fill="#fff"/><ellipse cx="73" cy="62" rx="6" ry="7.5" fill="#fff"/>
+<circle cx="48" cy="64" r="3.5" fill="#16205A"/><circle cx="74" cy="64" r="3.5" fill="#16205A"/>
+<circle cx="40" cy="76" r="4" fill="#F9B800" opacity=".7"/><circle cx="80" cy="76" r="4" fill="#F9B800" opacity=".7"/>
+<path d="M50 78q10 9 20 0" fill="none" stroke="#16205A" stroke-width="4" stroke-linecap="round"/>
+<rect x="22" y="100" width="76" height="11" rx="4" fill="#1E7A3A"/>
+<path d="M48 111v30M72 111v22" stroke="#E8ECFF" stroke-width="6" stroke-linecap="round"/>
+<path d="M40 141h16M64 133h16" stroke="#E8ECFF" stroke-width="5" stroke-linecap="round"/></svg><div class="bub">أهلًا! أنا <b>ومّاض</b>، اختر تجربتك وخلّنا نبدأ</div></div><p>18 تجربة · المستوى 1 والمستوى 2</p></header><div class="navh">المستوى 1: الأساسيات</div><nav aria-label="تجارب المستوى 1"><a href="#exp-1" style="--c:#2E9E4F"><b><svg viewBox="0 0 48 48" width="18" height="18" style="color:#fff"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M16 30V18a8 8 0 0 1 16 0v12z"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M13 30h22M20 30v10M28 30v7"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M24 2v4M10 8l3 3M38 8l-3 3"/></svg></b>تشغيل LED</a><a href="#exp-2" style="--c:#1E88E5"><b><svg viewBox="0 0 48 48" width="18" height="18" style="color:#fff"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M8 19h7l10-8v26l-10-8H8z"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M31 18a8 8 0 0 1 0 12M35 13a14 14 0 0 1 0 22"/></svg></b>الجرس</a><a href="#exp-3" style="--c:#7B3FB8"><b><svg viewBox="0 0 48 48" width="18" height="18" style="color:#fff"><circle fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="24" cy="24" r="7"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M24 6v5M24 37v5M6 24h5M37 24h5M11 11l4 4M33 33l4 4M37 11l-4 4M15 33l-4 4"/></svg></b>حساس الضوء</a><a href="#exp-4" style="--c:#F28C00"><b><svg viewBox="0 0 48 48" width="18" height="18" style="color:#fff"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M20 8a4 4 0 0 1 8 0v20a8 8 0 1 1-8 0z"/><circle fill="currentColor" cx="24" cy="34" r="4"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M24 18v14"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M36 14c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8z"/></svg></b>الحرارة والرطوبة</a><a href="#exp-5" style="--c:#E53935"><b><svg viewBox="0 0 48 48" width="18" height="18" style="color:#fff"><rect fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" x="8" y="28" width="32" height="10" rx="3"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M15 28v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M24 4v8M14 8l3 4M34 8l-3 4"/></svg></b>الأزرار</a><a href="#exp-6" style="--c:#2E9E4F"><b><svg viewBox="0 0 48 48" width="18" height="18" style="color:#fff"><rect fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" x="8" y="20" width="22" height="18" rx="3"/><circle fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="19" cy="29" r="4"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M19 29L40 12"/><circle fill="currentColor" cx="40" cy="12" r="3"/></svg></b>السيرفو</a><a href="#exp-7" style="--c:#1E88E5"><b><svg viewBox="0 0 48 48" width="18" height="18" style="color:#fff"><rect fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" x="8" y="12" width="32" height="24" rx="4"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M16 30l8-8 8-4"/><circle fill="currentColor" cx="16" cy="30" r="2.5"/><circle fill="currentColor" cx="32" cy="18" r="2.5"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M14 42h20"/></svg></b>الريليه</a><a href="#exp-8" style="--c:#7B3FB8"><b><svg viewBox="0 0 48 48" width="18" height="18" style="color:#fff"><circle fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="14" cy="24" r="7"/><circle fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="34" cy="24" r="7"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M6 10a24 24 0 0 1 36 0M10 15a16 16 0 0 1 28 0"/></svg></b>حساس المسافة</a><a href="#exp-9" style="--c:#F28C00"><b><svg viewBox="0 0 48 48" width="18" height="18" style="color:#fff"><circle fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="22" cy="8" r="4"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M22 13v13l-6 14M22 26l6 14M14 20l8-5 8 5"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M36 16a6 6 0 0 1 0 10M40 12a12 12 0 0 1 0 18"/></svg></b>حساس الحركة</a></nav><div class="navh">المستوى 2: المشاريع</div><nav aria-label="تجارب المستوى 2"><a href="#exp-10" style="--c:#00897B"><b><svg viewBox="0 0 48 48" width="18" height="18" style="color:#fff"><circle fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="24" cy="24" r="15"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M24 24L33 15"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M24 6v3M24 39v3M6 24h3M39 24h3"/></svg></b>المقاومة المتغيرة</a><a href="#exp-11" style="--c:#D81B60"><b><svg viewBox="0 0 48 48" width="18" height="18" style="color:#fff"><circle fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="18" cy="19" r="9"/><circle fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="30" cy="19" r="9"/><circle fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="24" cy="30" r="9"/></svg></b>الـ LED الملوّن</a><a href="#exp-12" style="--c:#1E88E5"><b><svg viewBox="0 0 48 48" width="18" height="18" style="color:#fff"><rect fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" x="5" y="12" width="38" height="24" rx="3"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M11 20h18M11 27h12"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M35 20h2M35 27h2"/></svg></b>شاشة LCD</a><a href="#exp-13" style="--c:#3949AB"><b><svg viewBox="0 0 48 48" width="18" height="18" style="color:#fff"><rect fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" x="8" y="10" width="32" height="26" rx="3"/><circle fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="20" cy="24" r="5"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M28 30l4-8 4 8"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M18 42h12"/></svg></b>شاشة OLED</a><a href="#exp-14" style="--c:#F28C00"><b><svg viewBox="0 0 48 48" width="18" height="18" style="color:#fff"><circle fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="24" cy="24" r="4"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M24 20c0-8 3-13 8-13s6 6 0 10M28 25c7 4 10 9 7 13s-9 1-10-5M21 26c-7 3-12 3-14-1s4-8 11-3"/></svg></b>محرك DC</a><a href="#exp-15" style="--c:#2E9E4F"><b><svg viewBox="0 0 48 48" width="18" height="18" style="color:#fff"><rect fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" x="10" y="14" width="28" height="20" rx="3"/><circle fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="19" cy="24" r="3"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M26 21h7M26 27h5"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M6 18a10 10 0 0 0 0 12M42 18a10 10 0 0 1 0 12"/></svg></b>بطاقات RFID</a><a href="#exp-16" style="--c:#E53935"><b><svg viewBox="0 0 48 48" width="18" height="18" style="color:#fff"><rect fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" x="10" y="22" width="28" height="20" rx="4"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M16 22v-6a8 8 0 0 1 16 0v6"/><circle fill="currentColor" cx="24" cy="31" r="3"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M24 34v3"/></svg></b>القفل الذكي</a><a href="#exp-17" style="--c:#7B3FB8"><b><svg viewBox="0 0 48 48" width="18" height="18" style="color:#fff"><rect fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" x="16" y="4" width="16" height="36" rx="5"/><circle fill="currentColor" cx="24" cy="12" r="3.5"/><circle fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="24" cy="22" r="3.5"/><circle fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="24" cy="32" r="3.5"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M24 40v5"/></svg></b>إشارة المرور</a><a href="#exp-18" style="--c:#00897B"><b><svg viewBox="0 0 48 48" width="18" height="18" style="color:#fff"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M14 34h20a8 8 0 0 0 0-16 11 11 0 0 0-21 3 7 7 0 0 0 1 13z"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M18 40l-2 4M26 40l-2 4"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M38 6v4M44 12h-4M42 8l-2 2"/></svg></b>محطة الطقس</a></nav><section class="how"><details><summary>كيف أستخدم التجارب؟ وأرقام المنافذ</summary>
+<p>تجارب المستوى 1 محمّلة على اللوحة: أدر القرص على رقمها والمفتاح على «استكشاف». تجارب المستوى 2 ترفع كودها بنفسك في وضع «مبرمج» من Arduino IDE بعد اختيار لوحة ESP32-S3. أرقام المنافذ في الجدول لنموذج ومضة الحالي.</p>
+<table><tr><td>LED أحمر</td><td dir="ltr">4</td></tr><tr><td>LED أصفر</td><td dir="ltr">5</td></tr><tr><td>LED أخضر</td><td dir="ltr">6</td></tr><tr><td>الجرس</td><td dir="ltr">7</td></tr><tr><td>حساس الضوء LDR</td><td dir="ltr">1</td></tr><tr><td>حساس الحرارة DHT22</td><td dir="ltr">15</td></tr><tr><td>زر أخضر</td><td dir="ltr">16</td></tr><tr><td>زر أزرق</td><td dir="ltr">17</td></tr><tr><td>زر أحمر</td><td dir="ltr">18</td></tr><tr><td>السيرفو</td><td dir="ltr">21</td></tr><tr><td>الريليه</td><td dir="ltr">39</td></tr><tr><td>حساس المسافة TRIG</td><td dir="ltr">40</td></tr><tr><td>حساس المسافة ECHO</td><td dir="ltr">41</td></tr><tr><td>حساس الحركة PIR</td><td dir="ltr">42</td></tr><tr><td>شاشة LCD / OLED (I2C)</td><td dir="ltr">SDA 8 · SCL 9</td></tr><tr><td>المقاومة المتغيرة</td><td dir="ltr">2</td></tr><tr><td>LED ملوّن: أحمر · أخضر · أزرق</td><td dir="ltr">47 · 48 · 38</td></tr><tr><td>محرك DC (عبر Driver)</td><td dir="ltr">3</td></tr><tr><td>قارئ RFID: SS · RST</td><td dir="ltr">10 · 14</td></tr><tr><td>قارئ RFID: MOSI · MISO · SCK</td><td dir="ltr">11 · 13 · 12</td></tr></table></details></section><style>
+main{max-width:760px;margin:0 auto;padding:16px 16px 48px;display:grid;gap:18px}
+article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;border-top:6px solid var(--c)}
+article header{display:flex;align-items:center;gap:12px}
+.num{flex:none;width:52px;height:52px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:26px;font-weight:800}
+article small{color:var(--mute);font-weight:700}
+h2{margin:0;font-size:28px;line-height:1.1;font-weight:800}
+h3{font-size:17px;margin:16px 0 4px;font-weight:800}
+.goal{font-weight:700;margin:12px 0 8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);border-radius:20px;padding:2px 12px;font-size:14px;font-weight:700}
+ol{margin:0;padding-inline-start:22px} li{margin:2px 0}
+.codehead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.copy{font:700 14px Cairo,sans-serif;background:var(--g);color:#fff;border:0;border-radius:10px;padding:8px 14px;min-height:40px;cursor:pointer}
+.copy:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+pre{background:#0E1430;color:#E8ECFF;border-radius:12px;padding:14px;overflow-x:auto;font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;margin:6px 0 0;text-align:left}
+.box{border-radius:12px;padding:10px 14px;margin-top:12px}
+.box b{font-weight:800} .box p{margin:2px 0 0}
+.ch{background:color-mix(in srgb,var(--g) 12%,transparent);border-inline-start:5px solid var(--g)}
+.q{background:color-mix(in srgb,var(--y) 18%,transparent);border-inline-start:5px solid var(--y)}
+.top{display:inline-block;margin-top:12px;color:var(--mute);font-size:14px;font-weight:700}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:0 16px 32px}
+@media(max-width:520px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}h2{font-size:24px}}
+.lvl{font-size:22px;font-weight:800;margin:14px 0 -4px;padding-inline-start:12px;border-inline-start:6px solid var(--y)}
+.navh{max-width:760px;margin:16px auto 0;padding:0 16px;font-weight:800;font-size:15px}
+.navh+nav{margin-top:8px}
+.mas svg{width:96px;height:120px;flex:none}.mas{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px}.bub{background:#fff;color:#16205A;border-radius:16px;padding:8px 14px;font-weight:700;font-size:15px;max-width:220px}.bub b{color:#2E9E4F}.wic{flex:none;width:52px;height:52px;border-radius:14px;background:color-mix(in srgb,var(--c) 12%,transparent);display:grid;place-items:center}.mas{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px}.bub{background:#fff;color:#16205A;border-radius:16px;padding:8px 14px;font-weight:700;font-size:15px;max-width:220px}.bub b{color:#2E9E4F}.wic{flex:none;width:52px;height:52px;border-radius:14px;background:color-mix(in srgb,var(--c) 12%,transparent);display:grid;place-items:center}.mas{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px}.bub{background:#fff;color:#16205A;border-radius:16px;padding:8px 14px;font-weight:700;font-size:15px;max-width:220px}.bub b{color:#2E9E4F}.wic{flex:none;width:52px;height:52px;border-radius:14px;background:color-mix(in srgb,var(--c) 12%,transparent);display:grid;place-items:center}</style>
+<main><h2 class="lvl" id="level-1">المستوى 1: الأساسيات</h2><article id="exp-1" style="--c:#2E9E4F">
+<header><span class="num">1</span><span class="wic"><svg viewBox="0 0 48 48" width="30" height="30" style="color:#2E9E4F"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M16 30V18a8 8 0 0 1 16 0v12z"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M13 30h22M20 30v10M28 30v7"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M24 2v4M10 8l3 3M38 8l-3 3"/></svg></span><div><small>التجربة 1 · المستوى 1: الأساسيات</small><h2>تشغيل LED</h2></div></header>
+<p class="goal">تتعرف على المخرج الرقمي: كيف يشغّل المتحكم الضوء ويطفئه بأمر برمجي.</p>
+<div class="tags"><span>LED أحمر</span></div>
+<h3>جرّبها في وضع الاستكشاف</h3><ol><li>أدر القرص على الرقم 1 والمفتاح على «استكشاف».</li><li>راقب الـ LED الأحمر وهو يومض كل نصف ثانية.</li><li>اقرأ الكود وابحث عن السطر الذي يحدد مدة الوميض.</li></ol>
+<div class="codehead"><h3>افهم الكود</h3><button type="button" class="copy" data-i="1">نسخ الكود</button></div>
+<pre dir="ltr"><code id="code-1">#define LED_RED 4
+
+void setup() {
+  pinMode(LED_RED, OUTPUT);      // الطرف مخرج
+}
+
+void loop() {
+  digitalWrite(LED_RED, HIGH);   // تشغيل
+  delay(500);                    // انتظر نصف ثانية
+  digitalWrite(LED_RED, LOW);    // إطفاء
+  delay(500);
+}</code></pre>
+<div class="box ch"><b>تحدي المبرمج</b><p>في وضع المبرمج: اجعل الـ LED يومض بسرعة مضاعفة، ثم شغّل الألوان الثلاثة بالتتابع مثل إشارة المرور.</p></div>
+<div class="box q"><b>سؤال بطاقة الإنجاز</b><p>ماذا يحدث للوميض إذا غيّرت 500 إلى 100؟ ولماذا؟</p></div>
+<a class="top" href="#top">العودة للتجارب</a></article><article id="exp-2" style="--c:#1E88E5">
+<header><span class="num">2</span><span class="wic"><svg viewBox="0 0 48 48" width="30" height="30" style="color:#1E88E5"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M8 19h7l10-8v26l-10-8H8z"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M31 18a8 8 0 0 1 0 12M35 13a14 14 0 0 1 0 22"/></svg></span><div><small>التجربة 2 · المستوى 1: الأساسيات</small><h2>الجرس</h2></div></header>
+<p class="goal">تتعرف على إخراج الصوت: كل نغمة ترددٌ يقاس بالهيرتز.</p>
+<div class="tags"><span>الجرس Buzzer</span></div>
+<h3>جرّبها في وضع الاستكشاف</h3><ol><li>أدر القرص على الرقم 2.</li><li>استمع إلى ثلاث نغمات متصاعدة تتكرر.</li><li>لاحظ في الكود الرقم الذي يتغير مع كل نغمة.</li></ol>
+<div class="codehead"><h3>افهم الكود</h3><button type="button" class="copy" data-i="2">نسخ الكود</button></div>
+<pre dir="ltr"><code id="code-2">#define BUZZER 7
+
+void setup() {
+  pinMode(BUZZER, OUTPUT);
+}
+
+void loop() {
+  tone(BUZZER, 262, 300);   // دو
+  delay(400);
+  tone(BUZZER, 330, 300);   // مي
+  delay(400);
+  tone(BUZZER, 392, 300);   // صول
+  delay(1000);
+}</code></pre>
+<div class="box ch"><b>تحدي المبرمج</b><p>في وضع المبرمج: ألّف لحنًا قصيرًا من خمس نغمات، واجعل الـ LED يضيء مع كل نغمة.</p></div>
+<div class="box q"><b>سؤال بطاقة الإنجاز</b><p>ما العلاقة بين رقم التردد وحدّة الصوت؟</p></div>
+<a class="top" href="#top">العودة للتجارب</a></article><article id="exp-3" style="--c:#7B3FB8">
+<header><span class="num">3</span><span class="wic"><svg viewBox="0 0 48 48" width="30" height="30" style="color:#7B3FB8"><circle fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="24" cy="24" r="7"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M24 6v5M24 37v5M6 24h5M37 24h5M11 11l4 4M33 33l4 4M37 11l-4 4M15 33l-4 4"/></svg></span><div><small>التجربة 3 · المستوى 1: الأساسيات</small><h2>حساس الضوء</h2></div></header>
+<p class="goal">تتعرف على المدخل التماثلي: الحساس يعطي قيمة متدرجة بين 0 و4095 وليس تشغيل أو إطفاء فقط.</p>
+<div class="tags"><span>حساس الضوء LDR</span><span>LED أخضر</span></div>
+<h3>جرّبها في وضع الاستكشاف</h3><ol><li>أدر القرص على الرقم 3.</li><li>غطِّ الحساس بيدك وراقب القراءة على الشاشة.</li><li>لاحظ أن الـ LED الأخضر يضيء عندما يقل الضوء.</li></ol>
+<div class="codehead"><h3>افهم الكود</h3><button type="button" class="copy" data-i="3">نسخ الكود</button></div>
+<pre dir="ltr"><code id="code-3">#define LDR_PIN   1
+#define LED_GREEN 6
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(LED_GREEN, OUTPUT);
+}
+
+void loop() {
+  int light = analogRead(LDR_PIN);   // 0 إلى 4095
+  Serial.println(light);
+  if (light &lt; 1500) {                // المكان مظلم
+    digitalWrite(LED_GREEN, HIGH);
+  } else {
+    digitalWrite(LED_GREEN, LOW);
+  }
+  delay(200);
+}</code></pre>
+<div class="box ch"><b>تحدي المبرمج</b><p>في وضع المبرمج: غيّر حد الإضاءة 1500 حتى يضيء الـ LED في الظل فقط، وسجّل القيمة التي اخترتها.</p></div>
+<div class="box q"><b>سؤال بطاقة الإنجاز</b><p>ما أعلى وأقل قراءة حصلت عليها؟ وأين كان الحساس؟</p></div>
+<a class="top" href="#top">العودة للتجارب</a></article><article id="exp-4" style="--c:#F28C00">
+<header><span class="num">4</span><span class="wic"><svg viewBox="0 0 48 48" width="30" height="30" style="color:#F28C00"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M20 8a4 4 0 0 1 8 0v20a8 8 0 1 1-8 0z"/><circle fill="currentColor" cx="24" cy="34" r="4"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M24 18v14"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M36 14c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8z"/></svg></span><div><small>التجربة 4 · المستوى 1: الأساسيات</small><h2>الحرارة والرطوبة</h2></div></header>
+<p class="goal">تقرأ بيانات من حساس رقمي ذكي، وتعرضها بوحداتها الصحيحة.</p>
+<div class="tags"><span>حساس الحرارة والرطوبة DHT22</span></div>
+<h3>جرّبها في وضع الاستكشاف</h3><ol><li>أدر القرص على الرقم 4.</li><li>اقرأ درجة الحرارة والرطوبة على الشاشة.</li><li>انفخ برفق على الحساس ولاحظ تغير الرطوبة.</li></ol>
+<div class="codehead"><h3>افهم الكود</h3><button type="button" class="copy" data-i="4">نسخ الكود</button></div>
+<pre dir="ltr"><code id="code-4">#include &lt;DHT.h&gt;          // مكتبة DHT sensor library
+#define DHT_PIN 15
+DHT dht(DHT_PIN, DHT22);
+
+void setup() {
+  Serial.begin(115200);
+  dht.begin();
+}
+
+void loop() {
+  float t = dht.readTemperature();   // درجة مئوية
+  float h = dht.readHumidity();      // نسبة مئوية
+  Serial.print(&quot;الحرارة: &quot;);
+  Serial.print(t);
+  Serial.print(&quot; C   الرطوبة: &quot;);
+  Serial.print(h);
+  Serial.println(&quot; %&quot;);
+  delay(2000);                       // الحساس يحتاج ثانيتين
+}</code></pre>
+<div class="box ch"><b>تحدي المبرمج</b><p>في وضع المبرمج: شغّل الـ LED الأحمر عندما تتجاوز الحرارة 30 درجة.</p></div>
+<div class="box q"><b>سؤال بطاقة الإنجاز</b><p>لماذا ننتظر ثانيتين بين كل قراءة وأخرى؟</p></div>
+<a class="top" href="#top">العودة للتجارب</a></article><article id="exp-5" style="--c:#E53935">
+<header><span class="num">5</span><span class="wic"><svg viewBox="0 0 48 48" width="30" height="30" style="color:#E53935"><rect fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" x="8" y="28" width="32" height="10" rx="3"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M15 28v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M24 4v8M14 8l3 4M34 8l-3 4"/></svg></span><div><small>التجربة 5 · المستوى 1: الأساسيات</small><h2>الأزرار</h2></div></header>
+<p class="goal">تتعرف على المدخل الرقمي: البرنامج يقرأ ضغطة الزر ويتخذ قرارًا.</p>
+<div class="tags"><span>زر أخضر</span><span>LED أخضر</span></div>
+<h3>جرّبها في وضع الاستكشاف</h3><ol><li>أدر القرص على الرقم 5.</li><li>اضغط الزر الأخضر وراقب الـ LED.</li><li>ارفع إصبعك ولاحظ أن الضوء ينطفئ.</li></ol>
+<div class="codehead"><h3>افهم الكود</h3><button type="button" class="copy" data-i="5">نسخ الكود</button></div>
+<pre dir="ltr"><code id="code-5">#define BTN_GREEN 16
+#define LED_GREEN 6
+
+void setup() {
+  pinMode(BTN_GREEN, INPUT_PULLUP);   // الزر غير مضغوط = HIGH
+  pinMode(LED_GREEN, OUTPUT);
+}
+
+void loop() {
+  if (digitalRead(BTN_GREEN) == LOW) {  // الزر مضغوط
+    digitalWrite(LED_GREEN, HIGH);
+  } else {
+    digitalWrite(LED_GREEN, LOW);
+  }
+}</code></pre>
+<div class="box ch"><b>تحدي المبرمج</b><p>في وضع المبرمج: اجعل كل زر يشغّل الـ LED الذي بلونه، والزر الأحمر يطفئ الجميع.</p></div>
+<div class="box q"><b>سؤال بطاقة الإنجاز</b><p>لماذا تكون قراءة الزر LOW عند الضغط وليس HIGH؟</p></div>
+<a class="top" href="#top">العودة للتجارب</a></article><article id="exp-6" style="--c:#2E9E4F">
+<header><span class="num">6</span><span class="wic"><svg viewBox="0 0 48 48" width="30" height="30" style="color:#2E9E4F"><rect fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" x="8" y="20" width="22" height="18" rx="3"/><circle fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="19" cy="29" r="4"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M19 29L40 12"/><circle fill="currentColor" cx="40" cy="12" r="3"/></svg></span><div><small>التجربة 6 · المستوى 1: الأساسيات</small><h2>السيرفو</h2></div></header>
+<p class="goal">تتحكم في الحركة بدقة: السيرفو يتجه إلى الزاوية التي تحددها من 0 إلى 180 درجة.</p>
+<div class="tags"><span>محرك السيرفو SG90</span></div>
+<h3>جرّبها في وضع الاستكشاف</h3><ol><li>أدر القرص على الرقم 6.</li><li>راقب ذراع السيرفو وهو يتحرك ذهابًا وإيابًا.</li><li>لاحظ في الكود كيف تتغير الزاوية خطوة بخطوة.</li></ol>
+<div class="codehead"><h3>افهم الكود</h3><button type="button" class="copy" data-i="6">نسخ الكود</button></div>
+<pre dir="ltr"><code id="code-6">#include &lt;ESP32Servo.h&gt;    // مكتبة ESP32Servo
+#define SERVO_PIN 21
+Servo arm;
+
+void setup() {
+  arm.attach(SERVO_PIN);
+}
+
+void loop() {
+  for (int a = 0; a &lt;= 180; a += 5) {   // ذهاب
+    arm.write(a);
+    delay(30);
+  }
+  for (int a = 180; a &gt;= 0; a -= 5) {   // إياب
+    arm.write(a);
+    delay(30);
+  }
+}</code></pre>
+<div class="box ch"><b>تحدي المبرمج</b><p>في وضع المبرمج: اجعل الذراع يتجه إلى 90 درجة عند الضغط على الزر الأزرق، ويعود إلى 0 عند الزر الأحمر.</p></div>
+<div class="box q"><b>سؤال بطاقة الإنجاز</b><p>ماذا يحدث لسرعة الحركة إذا غيّرت 30 إلى 10؟</p></div>
+<a class="top" href="#top">العودة للتجارب</a></article><article id="exp-7" style="--c:#1E88E5">
+<header><span class="num">7</span><span class="wic"><svg viewBox="0 0 48 48" width="30" height="30" style="color:#1E88E5"><rect fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" x="8" y="12" width="32" height="24" rx="4"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M16 30l8-8 8-4"/><circle fill="currentColor" cx="16" cy="30" r="2.5"/><circle fill="currentColor" cx="32" cy="18" r="2.5"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M14 42h20"/></svg></span><div><small>التجربة 7 · المستوى 1: الأساسيات</small><h2>الريليه</h2></div></header>
+<p class="goal">تتعرف على المفتاح الكهربائي الذي يتحكم فيه المتحكم، وتفهم لماذا نستخدمه مع الجهد المنخفض فقط.</p>
+<div class="tags"><span>الريليه 5V</span></div>
+<h3>جرّبها في وضع الاستكشاف</h3><ol><li>أدر القرص على الرقم 7.</li><li>استمع لصوت «تك» كل ثانيتين وراقب ضوء الريليه.</li><li>تنبيه: الريليه على ومضة للجهد المنخفض فقط، ولا يوصل بكهرباء المنزل أبدًا.</li></ol>
+<div class="codehead"><h3>افهم الكود</h3><button type="button" class="copy" data-i="7">نسخ الكود</button></div>
+<pre dir="ltr"><code id="code-7">#define RELAY_PIN 39
+
+void setup() {
+  pinMode(RELAY_PIN, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(RELAY_PIN, HIGH);   // يغلق الدائرة
+  delay(2000);
+  digitalWrite(RELAY_PIN, LOW);    // يفتح الدائرة
+  delay(2000);
+}</code></pre>
+<div class="box ch"><b>تحدي المبرمج</b><p>في وضع المبرمج: شغّل الريليه فقط عندما يكشف حساس الضوء أن المكان مظلم.</p></div>
+<div class="box q"><b>سؤال بطاقة الإنجاز</b><p>ما الفرق بين تشغيل LED مباشرة وتشغيل جهاز عبر ريليه؟</p></div>
+<a class="top" href="#top">العودة للتجارب</a></article><article id="exp-8" style="--c:#7B3FB8">
+<header><span class="num">8</span><span class="wic"><svg viewBox="0 0 48 48" width="30" height="30" style="color:#7B3FB8"><circle fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="14" cy="24" r="7"/><circle fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="34" cy="24" r="7"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M6 10a24 24 0 0 1 36 0M10 15a16 16 0 0 1 28 0"/></svg></span><div><small>التجربة 8 · المستوى 1: الأساسيات</small><h2>حساس المسافة</h2></div></header>
+<p class="goal">تقيس المسافة بالموجات فوق الصوتية: الحساس يرسل نبضة ويحسب زمن ارتدادها.</p>
+<div class="tags"><span>حساس المسافة Ultrasonic</span><span>الجرس</span></div>
+<h3>جرّبها في وضع الاستكشاف</h3><ol><li>أدر القرص على الرقم 8.</li><li>قرّب يدك من الحساس وراقب المسافة على الشاشة.</li><li>عندما تقل المسافة عن 20 سم يصدر الجرس تنبيهًا.</li></ol>
+<div class="codehead"><h3>افهم الكود</h3><button type="button" class="copy" data-i="8">نسخ الكود</button></div>
+<pre dir="ltr"><code id="code-8">#define TRIG   40
+#define ECHO   41
+#define BUZZER 7
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(TRIG, OUTPUT);
+  pinMode(ECHO, INPUT);
+}
+
+void loop() {
+  digitalWrite(TRIG, LOW);  delayMicroseconds(2);
+  digitalWrite(TRIG, HIGH); delayMicroseconds(10);
+  digitalWrite(TRIG, LOW);
+  long t = pulseIn(ECHO, HIGH, 30000);   // زمن الارتداد
+  float cm = t * 0.0343 / 2;             // سرعة الصوت ذهابًا وإيابًا
+  Serial.println(cm);
+  if (cm &gt; 0 &amp;&amp; cm &lt; 20) {
+    tone(BUZZER, 1000, 100);             // تنبيه
+  }
+  delay(200);
+}</code></pre>
+<div class="box ch"><b>تحدي المبرمج</b><p>في وضع المبرمج: اجعل التنبيه أسرع كلما اقتربت يدك، مثل حساس الركن في السيارة.</p></div>
+<div class="box q"><b>سؤال بطاقة الإنجاز</b><p>لماذا نقسم الناتج على 2 في معادلة المسافة؟</p></div>
+<a class="top" href="#top">العودة للتجارب</a></article><article id="exp-9" style="--c:#F28C00">
+<header><span class="num">9</span><span class="wic"><svg viewBox="0 0 48 48" width="30" height="30" style="color:#F28C00"><circle fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="22" cy="8" r="4"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M22 13v13l-6 14M22 26l6 14M14 20l8-5 8 5"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M36 16a6 6 0 0 1 0 10M40 12a12 12 0 0 1 0 18"/></svg></span><div><small>التجربة 9 · المستوى 1: الأساسيات</small><h2>حساس الحركة</h2></div></header>
+<p class="goal">تكتشف وجود الأشخاص بالأشعة تحت الحمراء، وتبني نظام إنذار بسيط.</p>
+<div class="tags"><span>حساس الحركة PIR</span><span>LED أحمر</span><span>الجرس</span></div>
+<h3>جرّبها في وضع الاستكشاف</h3><ol><li>أدر القرص على الرقم 9.</li><li>ابتعد عن الحساس ثم تحرك أمامه.</li><li>لاحظ أن الـ LED والجرس يعملان عند اكتشاف الحركة.</li></ol>
+<div class="codehead"><h3>افهم الكود</h3><button type="button" class="copy" data-i="9">نسخ الكود</button></div>
+<pre dir="ltr"><code id="code-9">#define PIR_PIN 42
+#define LED_RED 4
+#define BUZZER  7
+
+void setup() {
+  pinMode(PIR_PIN, INPUT);
+  pinMode(LED_RED, OUTPUT);
+}
+
+void loop() {
+  if (digitalRead(PIR_PIN) == HIGH) {   // حركة
+    digitalWrite(LED_RED, HIGH);
+    tone(BUZZER, 880, 200);
+  } else {
+    digitalWrite(LED_RED, LOW);
+  }
+  delay(100);
+}</code></pre>
+<div class="box ch"><b>تحدي المبرمج</b><p>في وضع المبرمج: اعرض على الشاشة عدد مرات اكتشاف الحركة منذ التشغيل.</p></div>
+<div class="box q"><b>سؤال بطاقة الإنجاز</b><p>لماذا يتأخر الحساس قليلًا قبل أن يكتشف الحركة بعد التشغيل؟</p></div>
+<a class="top" href="#top">العودة للتجارب</a></article><h2 class="lvl" id="level-2">المستوى 2: المشاريع</h2><article id="exp-10" style="--c:#00897B">
+<header><span class="num">10</span><span class="wic"><svg viewBox="0 0 48 48" width="30" height="30" style="color:#00897B"><circle fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="24" cy="24" r="15"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M24 24L33 15"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M24 6v3M24 39v3M6 24h3M39 24h3"/></svg></span><div><small>التجربة 10 · المستوى 2: المشاريع</small><h2>المقاومة المتغيرة</h2></div></header>
+<p class="goal">تحوّل حركة يدك إلى رقم، وتتحكم بشدة الإضاءة بالتعديل النبضي PWM.</p>
+<div class="tags"><span>المقاومة المتغيرة</span><span>LED أخضر</span></div>
+<h3>جرّبها في وضع المبرمج</h3><ol><li>انقل المفتاح إلى «مبرمج» وصِل اللوحة بالحاسب عبر USB-C.</li><li>انسخ الكود من الصفحة وارفعه من Arduino IDE.</li><li>أدر مقبض المقاومة ولاحظ تغيّر شدة الضوء.</li></ol>
+<div class="codehead"><h3>افهم الكود</h3><button type="button" class="copy" data-i="10">نسخ الكود</button></div>
+<pre dir="ltr"><code id="code-10">#define POT_PIN   2
+#define LED_GREEN 6
+
+void setup() {
+  pinMode(LED_GREEN, OUTPUT);
+}
+
+void loop() {
+  int v = analogRead(POT_PIN);            // 0 إلى 4095
+  int bright = map(v, 0, 4095, 0, 255);   // تحويل المدى
+  analogWrite(LED_GREEN, bright);         // شدة الإضاءة
+  delay(20);
+}</code></pre>
+<div class="box ch"><b>تحدي المبرمج</b><p>اجعل المقاومة تتحكم بسرعة وميض الـ LED بدل شدة إضاءته.</p></div>
+<div class="box q"><b>سؤال بطاقة الإنجاز</b><p>ماذا تفعل الدالة map؟ ولماذا نحتاجها هنا؟</p></div>
+<a class="top" href="#top">العودة للتجارب</a></article><article id="exp-11" style="--c:#D81B60">
+<header><span class="num">11</span><span class="wic"><svg viewBox="0 0 48 48" width="30" height="30" style="color:#D81B60"><circle fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="18" cy="19" r="9"/><circle fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="30" cy="19" r="9"/><circle fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="24" cy="30" r="9"/></svg></span><div><small>التجربة 11 · المستوى 2: المشاريع</small><h2>الـ LED الملوّن</h2></div></header>
+<p class="goal">تمزج الألوان الأساسية الثلاثة لتصنع أي لون تريده.</p>
+<div class="tags"><span>LED ملوّن RGB</span></div>
+<h3>جرّبها في وضع المبرمج</h3><ol><li>انقل المفتاح إلى «مبرمج» وصِل اللوحة بالحاسب عبر USB-C.</li><li>انسخ الكود من الصفحة وارفعه من Arduino IDE.</li><li>راقب تبدّل الألوان، وجرّب تغيير الأرقام لصنع لونك المفضل.</li></ol>
+<div class="codehead"><h3>افهم الكود</h3><button type="button" class="copy" data-i="11">نسخ الكود</button></div>
+<pre dir="ltr"><code id="code-11">#define R_PIN 47
+#define G_PIN 48
+#define B_PIN 38
+
+void color(int r, int g, int b) {
+  analogWrite(R_PIN, r);
+  analogWrite(G_PIN, g);
+  analogWrite(B_PIN, b);
+}
+
+void setup() {
+  pinMode(R_PIN, OUTPUT);
+  pinMode(G_PIN, OUTPUT);
+  pinMode(B_PIN, OUTPUT);
+}
+
+void loop() {
+  color(255, 0, 0);    delay(800);   // أحمر
+  color(0, 255, 0);    delay(800);   // أخضر
+  color(0, 0, 255);    delay(800);   // أزرق
+  color(255, 160, 0);  delay(800);   // برتقالي
+  color(255, 255, 255); delay(800);  // أبيض
+}</code></pre>
+<div class="box ch"><b>تحدي المبرمج</b><p>اجعل اللون يتغير تدريجيًا من الأحمر إلى الأزرق بحلقة for.</p></div>
+<div class="box q"><b>سؤال بطاقة الإنجاز</b><p>ما الألوان الثلاثة التي تمزجها لتحصل على الأصفر؟</p></div>
+<a class="top" href="#top">العودة للتجارب</a></article><article id="exp-12" style="--c:#1E88E5">
+<header><span class="num">12</span><span class="wic"><svg viewBox="0 0 48 48" width="30" height="30" style="color:#1E88E5"><rect fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" x="5" y="12" width="38" height="24" rx="3"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M11 20h18M11 27h12"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M35 20h2M35 27h2"/></svg></span><div><small>التجربة 12 · المستوى 2: المشاريع</small><h2>شاشة LCD</h2></div></header>
+<p class="goal">تعرض النصوص والأرقام على شاشة 20×4 عبر ناقل I2C بسلكين فقط.</p>
+<div class="tags"><span>شاشة LCD 20×4</span></div>
+<h3>جرّبها في وضع المبرمج</h3><ol><li>انقل المفتاح إلى «مبرمج» وصِل اللوحة بالحاسب عبر USB-C.</li><li>انسخ الكود من الصفحة وارفعه من Arduino IDE.</li><li>ثبّت مكتبة LiquidCrystal I2C، وشاهد النص والعدّاد على الشاشة.</li></ol>
+<div class="codehead"><h3>افهم الكود</h3><button type="button" class="copy" data-i="12">نسخ الكود</button></div>
+<pre dir="ltr"><code id="code-12">#include &lt;Wire.h&gt;
+#include &lt;LiquidCrystal_I2C.h&gt;   // مكتبة LiquidCrystal I2C
+LiquidCrystal_I2C lcd(0x27, 20, 4);  // العنوان 0x27 أو 0x3F
+
+void setup() {
+  Wire.begin(8, 9);               // SDA, SCL
+  lcd.init();
+  lcd.backlight();
+  lcd.setCursor(0, 0);
+  lcd.print(&quot;Wamda Lab&quot;);
+}
+
+void loop() {
+  lcd.setCursor(0, 2);
+  lcd.print(&quot;Seconds: &quot;);
+  lcd.print(millis() / 1000);     // الثواني منذ التشغيل
+  delay(500);
+}</code></pre>
+<div class="box ch"><b>تحدي المبرمج</b><p>اعرض قراءة حساس الضوء على السطر الثالث، وحدّثها كل نصف ثانية.</p></div>
+<div class="box q"><b>سؤال بطاقة الإنجاز</b><p>ماذا يحدد الرقمان في setCursor؟</p></div>
+<a class="top" href="#top">العودة للتجارب</a></article><article id="exp-13" style="--c:#3949AB">
+<header><span class="num">13</span><span class="wic"><svg viewBox="0 0 48 48" width="30" height="30" style="color:#3949AB"><rect fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" x="8" y="10" width="32" height="26" rx="3"/><circle fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="20" cy="24" r="5"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M28 30l4-8 4 8"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M18 42h12"/></svg></span><div><small>التجربة 13 · المستوى 2: المشاريع</small><h2>شاشة OLED</h2></div></header>
+<p class="goal">ترسم نصوصًا وأشكالًا على شاشة رسومية صغيرة نقطةً نقطة.</p>
+<div class="tags"><span>شاشة OLED 0.96&quot;</span></div>
+<h3>جرّبها في وضع المبرمج</h3><ol><li>انقل المفتاح إلى «مبرمج» وصِل اللوحة بالحاسب عبر USB-C.</li><li>انسخ الكود من الصفحة وارفعه من Arduino IDE.</li><li>ثبّت مكتبتي Adafruit SSD1306 وAdafruit GFX، وشاهد النص والدائرة.</li></ol>
+<div class="codehead"><h3>افهم الكود</h3><button type="button" class="copy" data-i="13">نسخ الكود</button></div>
+<pre dir="ltr"><code id="code-13">#include &lt;Wire.h&gt;
+#include &lt;Adafruit_GFX.h&gt;
+#include &lt;Adafruit_SSD1306.h&gt;
+Adafruit_SSD1306 oled(128, 64, &amp;Wire, -1);
+
+void setup() {
+  Wire.begin(8, 9);
+  oled.begin(SSD1306_SWITCHCAPVCC, 0x3C);
+  oled.clearDisplay();
+  oled.setTextSize(2);
+  oled.setTextColor(SSD1306_WHITE);
+  oled.setCursor(10, 5);
+  oled.print(&quot;Wamda&quot;);
+  oled.drawCircle(64, 45, 15, SSD1306_WHITE);   // دائرة
+  oled.display();                               // اعرض الرسم
+}
+
+void loop() {
+}</code></pre>
+<div class="box ch"><b>تحدي المبرمج</b><p>ارسم كرة صغيرة تتحرك من يسار الشاشة إلى يمينها وتعود.</p></div>
+<div class="box q"><b>سؤال بطاقة الإنجاز</b><p>لماذا لا يظهر الرسم إلا بعد استدعاء display؟</p></div>
+<a class="top" href="#top">العودة للتجارب</a></article><article id="exp-14" style="--c:#F28C00">
+<header><span class="num">14</span><span class="wic"><svg viewBox="0 0 48 48" width="30" height="30" style="color:#F28C00"><circle fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="24" cy="24" r="4"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M24 20c0-8 3-13 8-13s6 6 0 10M28 25c7 4 10 9 7 13s-9 1-10-5M21 26c-7 3-12 3-14-1s4-8 11-3"/></svg></span><div><small>التجربة 14 · المستوى 2: المشاريع</small><h2>محرك DC</h2></div></header>
+<p class="goal">تتحكم بسرعة محرك حقيقي عبر دائرة القيادة Driver التي تحمي المتحكم.</p>
+<div class="tags"><span>محرك DC مع Driver</span><span>المقاومة المتغيرة</span></div>
+<h3>جرّبها في وضع المبرمج</h3><ol><li>انقل المفتاح إلى «مبرمج» وصِل اللوحة بالحاسب عبر USB-C.</li><li>انسخ الكود من الصفحة وارفعه من Arduino IDE.</li><li>أدر المقاومة المتغيرة ولاحظ تغيّر سرعة المروحة.</li></ol>
+<div class="codehead"><h3>افهم الكود</h3><button type="button" class="copy" data-i="14">نسخ الكود</button></div>
+<pre dir="ltr"><code id="code-14">#define MOTOR_PIN 3
+#define POT_PIN   2
+
+void setup() {
+  pinMode(MOTOR_PIN, OUTPUT);
+}
+
+void loop() {
+  int v = analogRead(POT_PIN);
+  int speed = map(v, 0, 4095, 0, 255);
+  analogWrite(MOTOR_PIN, speed);   // السرعة عبر الـ Driver
+  delay(20);
+}</code></pre>
+<div class="box ch"><b>تحدي المبرمج</b><p>اجعل الزر الأحمر يوقف المحرك فورًا مهما كانت قراءة المقاومة.</p></div>
+<div class="box q"><b>سؤال بطاقة الإنجاز</b><p>لماذا لا نوصل المحرك بالمتحكم مباشرة ونستخدم Driver؟</p></div>
+<a class="top" href="#top">العودة للتجارب</a></article><article id="exp-15" style="--c:#2E9E4F">
+<header><span class="num">15</span><span class="wic"><svg viewBox="0 0 48 48" width="30" height="30" style="color:#2E9E4F"><rect fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" x="10" y="14" width="28" height="20" rx="3"/><circle fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="19" cy="24" r="3"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M26 21h7M26 27h5"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M6 18a10 10 0 0 0 0 12M42 18a10 10 0 0 1 0 12"/></svg></span><div><small>التجربة 15 · المستوى 2: المشاريع</small><h2>بطاقات RFID</h2></div></header>
+<p class="goal">تقرأ الرقم التعريفي الفريد لكل بطاقة لاسلكيًا.</p>
+<div class="tags"><span>قارئ RFID RC522</span><span>بطاقة RFID</span><span>الجرس</span></div>
+<h3>جرّبها في وضع المبرمج</h3><ol><li>انقل المفتاح إلى «مبرمج» وصِل اللوحة بالحاسب عبر USB-C.</li><li>انسخ الكود من الصفحة وارفعه من Arduino IDE.</li><li>افتح Serial Monitor، وقرّب البطاقة من القارئ واقرأ رقمها.</li></ol>
+<div class="codehead"><h3>افهم الكود</h3><button type="button" class="copy" data-i="15">نسخ الكود</button></div>
+<pre dir="ltr"><code id="code-15">#include &lt;SPI.h&gt;
+#include &lt;MFRC522.h&gt;      // مكتبة MFRC522
+#define SS_PIN  10
+#define RST_PIN 14
+#define BUZZER  7
+MFRC522 rfid(SS_PIN, RST_PIN);
+
+void setup() {
+  Serial.begin(115200);
+  SPI.begin(12, 13, 11, SS_PIN);   // SCK, MISO, MOSI, SS
+  rfid.PCD_Init();
+}
+
+void loop() {
+  if (!rfid.PICC_IsNewCardPresent()) return;
+  if (!rfid.PICC_ReadCardSerial()) return;
+  Serial.print(&quot;Card: &quot;);
+  for (byte i = 0; i &lt; rfid.uid.size; i++) {
+    Serial.print(rfid.uid.uidByte[i], HEX);
+    Serial.print(&quot; &quot;);
+  }
+  Serial.println();
+  tone(BUZZER, 1500, 100);
+  rfid.PICC_HaltA();
+}</code></pre>
+<div class="box ch"><b>تحدي المبرمج</b><p>سجّل رقم بطاقتك، واجعل الـ LED الأخضر يضيء لها فقط والأحمر لأي بطاقة أخرى.</p></div>
+<div class="box q"><b>سؤال بطاقة الإنجاز</b><p>لماذا نطبع الرقم بنظام HEX؟</p></div>
+<a class="top" href="#top">العودة للتجارب</a></article><article id="exp-16" style="--c:#E53935">
+<header><span class="num">16</span><span class="wic"><svg viewBox="0 0 48 48" width="30" height="30" style="color:#E53935"><rect fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" x="10" y="22" width="28" height="20" rx="4"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M16 22v-6a8 8 0 0 1 16 0v6"/><circle fill="currentColor" cx="24" cy="31" r="3"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M24 34v3"/></svg></span><div><small>التجربة 16 · المستوى 2: المشاريع</small><h2>القفل الذكي</h2></div></header>
+<p class="goal">مشروع متكامل: تدمج قارئ RFID مع السيرفو لتصنع قفلًا يفتح ببطاقة واحدة.</p>
+<div class="tags"><span>قارئ RFID</span><span>السيرفو</span><span>LED أخضر</span><span>LED أحمر</span></div>
+<h3>جرّبها في وضع المبرمج</h3><ol><li>انقل المفتاح إلى «مبرمج» وصِل اللوحة بالحاسب عبر USB-C.</li><li>انسخ الكود من الصفحة وارفعه من Arduino IDE.</li><li>اكتب رقم بطاقتك من التجربة 15 في الكود، ثم قرّب البطاقة.</li></ol>
+<div class="codehead"><h3>افهم الكود</h3><button type="button" class="copy" data-i="16">نسخ الكود</button></div>
+<pre dir="ltr"><code id="code-16">#include &lt;SPI.h&gt;
+#include &lt;MFRC522.h&gt;
+#include &lt;ESP32Servo.h&gt;
+MFRC522 rfid(10, 14);
+Servo lock;
+byte key[4] = {0xDE, 0xAD, 0xBE, 0xEF};   // ضع رقم بطاقتك
+
+void setup() {
+  SPI.begin(12, 13, 11, 10);
+  rfid.PCD_Init();
+  lock.attach(21);
+  lock.write(0);                          // مقفل
+  pinMode(6, OUTPUT); pinMode(4, OUTPUT);
+}
+
+void loop() {
+  if (!rfid.PICC_IsNewCardPresent() || !rfid.PICC_ReadCardSerial()) return;
+  bool ok = rfid.uid.size == 4;
+  for (byte i = 0; ok &amp;&amp; i &lt; 4; i++) ok = rfid.uid.uidByte[i] == key[i];
+  if (ok) {
+    digitalWrite(6, HIGH); lock.write(90);   // فتح
+    delay(3000);
+    lock.write(0); digitalWrite(6, LOW);     // إعادة القفل
+  } else {
+    digitalWrite(4, HIGH); delay(1000); digitalWrite(4, LOW);
+  }
+  rfid.PICC_HaltA();
+}</code></pre>
+<div class="box ch"><b>تحدي المبرمج</b><p>أضف بطاقة ثانية مسموحًا لها، واعرض «مرحبًا» على الشاشة عند الفتح.</p></div>
+<div class="box q"><b>سؤال بطاقة الإنجاز</b><p>لماذا يعود القفل تلقائيًا بعد ثلاث ثوانٍ؟</p></div>
+<a class="top" href="#top">العودة للتجارب</a></article><article id="exp-17" style="--c:#7B3FB8">
+<header><span class="num">17</span><span class="wic"><svg viewBox="0 0 48 48" width="30" height="30" style="color:#7B3FB8"><rect fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" x="16" y="4" width="16" height="36" rx="5"/><circle fill="currentColor" cx="24" cy="12" r="3.5"/><circle fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="24" cy="22" r="3.5"/><circle fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="24" cy="32" r="3.5"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M24 40v5"/></svg></span><div><small>التجربة 17 · المستوى 2: المشاريع</small><h2>إشارة المرور</h2></div></header>
+<p class="goal">مشروع متكامل: تبني إشارة مرور بزر للمشاة، وتتعلم البرمجة بالحالات المتتابعة.</p>
+<div class="tags"><span>LED أحمر وأصفر وأخضر</span><span>زر أزرق</span><span>الجرس</span></div>
+<h3>جرّبها في وضع المبرمج</h3><ol><li>انقل المفتاح إلى «مبرمج» وصِل اللوحة بالحاسب عبر USB-C.</li><li>انسخ الكود من الصفحة وارفعه من Arduino IDE.</li><li>اضغط الزر الأزرق كأنك أحد المشاة وراقب تبدّل الإشارة.</li></ol>
+<div class="codehead"><h3>افهم الكود</h3><button type="button" class="copy" data-i="17">نسخ الكود</button></div>
+<pre dir="ltr"><code id="code-17">#define RED 4
+#define YELLOW 5
+#define GREEN 6
+#define BTN 17
+#define BUZZER 7
+
+void setup() {
+  pinMode(RED, OUTPUT); pinMode(YELLOW, OUTPUT); pinMode(GREEN, OUTPUT);
+  pinMode(BTN, INPUT_PULLUP);
+  digitalWrite(GREEN, HIGH);                 // السيارات تمر
+}
+
+void loop() {
+  if (digitalRead(BTN) == LOW) {             // طلب عبور
+    delay(1000);
+    digitalWrite(GREEN, LOW);  digitalWrite(YELLOW, HIGH);
+    delay(2000);
+    digitalWrite(YELLOW, LOW); digitalWrite(RED, HIGH);
+    for (int i = 0; i &lt; 10; i++) {           // صوت للمشاة
+      tone(BUZZER, 1200, 100); delay(500);
+    }
+    digitalWrite(RED, LOW);    digitalWrite(GREEN, HIGH);
+  }
+}</code></pre>
+<div class="box ch"><b>تحدي المبرمج</b><p>اعرض على الشاشة عدًّا تنازليًا لثواني عبور المشاة.</p></div>
+<div class="box q"><b>سؤال بطاقة الإنجاز</b><p>لماذا يمر الضوء بالأصفر قبل الأحمر؟</p></div>
+<a class="top" href="#top">العودة للتجارب</a></article><article id="exp-18" style="--c:#00897B">
+<header><span class="num">18</span><span class="wic"><svg viewBox="0 0 48 48" width="30" height="30" style="color:#00897B"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M14 34h20a8 8 0 0 0 0-16 11 11 0 0 0-21 3 7 7 0 0 0 1 13z"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M18 40l-2 4M26 40l-2 4"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M38 6v4M44 12h-4M42 8l-2 2"/></svg></span><div><small>التجربة 18 · المستوى 2: المشاريع</small><h2>محطة الطقس</h2></div></header>
+<p class="goal">مشروع متكامل: تجمع قراءات الحرارة والرطوبة والضوء وتعرضها على شاشة LCD.</p>
+<div class="tags"><span>حساس DHT22</span><span>حساس الضوء</span><span>شاشة LCD</span></div>
+<h3>جرّبها في وضع المبرمج</h3><ol><li>انقل المفتاح إلى «مبرمج» وصِل اللوحة بالحاسب عبر USB-C.</li><li>انسخ الكود من الصفحة وارفعه من Arduino IDE.</li><li>راقب القراءات الثلاث تتحدث على الشاشة كل ثانيتين.</li></ol>
+<div class="codehead"><h3>افهم الكود</h3><button type="button" class="copy" data-i="18">نسخ الكود</button></div>
+<pre dir="ltr"><code id="code-18">#include &lt;Wire.h&gt;
+#include &lt;LiquidCrystal_I2C.h&gt;
+#include &lt;DHT.h&gt;
+LiquidCrystal_I2C lcd(0x27, 20, 4);
+DHT dht(15, DHT22);
+
+void setup() {
+  Wire.begin(8, 9);
+  lcd.init(); lcd.backlight();
+  dht.begin();
+}
+
+void loop() {
+  float t = dht.readTemperature();
+  float h = dht.readHumidity();
+  int light = analogRead(1);
+  lcd.clear();
+  lcd.setCursor(0, 0); lcd.print(&quot;Wamda Weather&quot;);
+  lcd.setCursor(0, 1); lcd.print(&quot;Temp: &quot;);  lcd.print(t, 1); lcd.print(&quot; C&quot;);
+  lcd.setCursor(0, 2); lcd.print(&quot;Hum:  &quot;);  lcd.print(h, 0); lcd.print(&quot; %&quot;);
+  lcd.setCursor(0, 3); lcd.print(&quot;Light: &quot;); lcd.print(light);
+  delay(2000);
+}</code></pre>
+<div class="box ch"><b>تحدي المبرمج</b><p>أضف تنبيهًا بالجرس والـ LED الأحمر عندما تتجاوز الحرارة 35 درجة.</p></div>
+<div class="box q"><b>سؤال بطاقة الإنجاز</b><p>ما فائدة الدالة lcd.clear في بداية كل دورة؟</p></div>
+<a class="top" href="#top">العودة للتجارب</a></article></main>
+<footer>ومضة · نادي الموهبة والابتكار · الكلية التقنية برنية<br><span dir="ltr">Design &amp; Engineering: Eng. Muwafaq Alharbi</span></footer>
+<script>{
+document.addEventListener('click',async ev=>{const b=ev.target.closest('.copy');if(!b)return;const t=document.getElementById('code-'+b.dataset.i).textContent;try{await navigator.clipboard.writeText(t);b.textContent='تم النسخ';}catch(e){b.textContent='حدد الكود وانسخه';}setTimeout(()=>b.textContent='نسخ الكود',2000);});
+}</script>
+</body></html>
